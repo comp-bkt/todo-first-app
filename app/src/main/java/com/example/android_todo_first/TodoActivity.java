@@ -2,6 +2,10 @@ package com.example.android_todo_first;
 
 import android.content.res.Resources;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -28,6 +32,13 @@ public class TodoActivity extends AppCompatActivity {
         /* call the super class onCreate to complete the creation
             of activity with  any state changes */
         super.onCreate(savedInstanceState);
+
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        // Hide only the bottom system navigation bar (use systemBars() to hide top status bar too)
+        controller.hide(WindowInsetsCompat.Type.navigationBars());
+        controller.setSystemBarsBehavior(
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
 
         /*  Refactor model
             read into mTodos array from res/values/strings.xml */
