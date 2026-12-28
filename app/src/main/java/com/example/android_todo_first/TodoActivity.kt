@@ -5,6 +5,9 @@ import android.widget.TextView
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class TodoActivity : AppCompatActivity() {
     private lateinit var mTodos: Array<String>
@@ -29,6 +32,15 @@ class TodoActivity : AppCompatActivity() {
 
         /* set the user interface layout for this Activity */
         setContentView(R.layout.activity_todo)
+
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        // Hides the 3 bottom navigation pills/buttons
+        controller.hide(WindowInsetsCompat.Type.navigationBars())
+        // Lets the user swipe up from the bottom edge to temporarily reveal them without breaking full-screen
+        controller.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+
 
         /* initialize member TextView so we can manipulate it later */
         todoTextView = findViewById<View>(R.id.textViewTodo) as TextView
