@@ -1,18 +1,18 @@
+# Ignore all local Android Studio / IntelliJ workspace files
+.idea/
+
+# Optional: Un-ignore only if your team shares custom formatting or run configs
+# !.idea/codeStyles/
+# !.idea/inspectionProfiles/
+# !.idea/runConfigurations/
+
 *.iml
 .gradle
 /local.properties
-/.idea/caches/build_file_checksums.ser
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/migrations.xml
-/.idea/deploymentTargetDropDown.xml
-/.idea/inspectionProfiles
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
 .DS_Store
 /build
 /captures
 .externalNativeBuild
+.kotlin/
+
 .cxx

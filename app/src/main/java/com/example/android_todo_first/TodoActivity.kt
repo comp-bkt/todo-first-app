@@ -1,5 +1,6 @@
 package com.example.android_todo_first
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,13 +16,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,6 +31,7 @@ import com.example.android_todo_first.ui.theme.TodoTheme
 
 class TodoActivity : ComponentActivity() {
 
+    @SuppressLint("LocalContextResourcesRead")
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -42,7 +43,7 @@ class TodoActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    TodoWithButtons(LocalContext.current.resources.getStringArray(R.array.todos))
+                    TodoWithButtons(stringArrayResource(R.array.todos))
                 }
             }
         }
@@ -51,13 +52,14 @@ class TodoActivity : ComponentActivity() {
 
 @Composable
 fun TodoWithButtons(todos:Array<String> , modifier: Modifier = Modifier) {
-    var stringIndex by rememberSaveable { mutableStateOf(0) }
+    var stringIndex by rememberSaveable { mutableIntStateOf(0) }
     Column(modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally)
     {
+        val currentTodo = todos.getOrNull(stringIndex) ?: ""
         Text(
-            text = "${todos[stringIndex]}!",
+            text = if (currentTodo.isNotEmpty()) "$currentTodo!" else "",
             fontSize = 48.sp,
             lineHeight = 48.sp,
             textAlign = TextAlign.Center
@@ -83,6 +85,7 @@ fun TodoWithButtons(todos:Array<String> , modifier: Modifier = Modifier) {
 }
 
 fun onPrevButton(index:Int, length:Int): Int {
+    if (length <= 0) return 0
     return if (index > 0) {
         index - 1
     } else {
@@ -92,6 +95,7 @@ fun onPrevButton(index:Int, length:Int): Int {
 
 
 fun onNextButton(index:Int, length:Int): Int {
+    if (length <= 0) return 0
     return if (index < length - 1) {
         index + 1
     } else {
@@ -103,7 +107,11 @@ fun onNextButton(index:Int, length:Int): Int {
 @Composable
 fun TodosPreview() {
     TodoTheme {
-       TodoWithButtons(LocalContext.current.resources.getStringArray(R.array.todos))
+       TodoWithButtons(
+           stringArrayResource(R.array.todos).ifEmpty {
+               arrayOf("Wake up", "Drink Coffee", "Make at least one person laugh", "Plant a tree", "Ponder on duality of existence", "Go to sleep", "Fix crash!")
+           }
+       )
     }
 }
 
